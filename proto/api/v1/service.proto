@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package api.v1;
+
+option go_package = "github.com/sriniously/go-boilerplate/proto/api/v1";
+
+// Service definition for external gRPC communication
+service ExternalService {
+  rpc GetData(GetDataRequest) returns (GetDataResponse);
+}
+
+message GetDataRequest {
+  string id = 1;
+}
+
+message GetDataResponse {
+  string id = 1;
+  string data = 2;
+}
